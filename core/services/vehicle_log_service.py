@@ -27,3 +27,20 @@ class VehicleLogService:
             'vehicle': vehicle,
             'already_logged': already_logged
         }
+
+    @staticmethod
+    def create_log(user, mileage):
+
+        state = VehicleLogService.get_state(user)
+
+        if not state['has_vehicle'] or state['already_logged']:
+            None
+
+        log = VehicleLog.objects.create(
+            user=user,
+            mileage=mileage,
+            vehicle=state['vehicle'],
+            return_time=timezone.now()
+        )
+
+        return log

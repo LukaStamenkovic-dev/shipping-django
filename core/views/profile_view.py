@@ -39,12 +39,9 @@ class ProfileView(DetailView):
         form = VehicleLogForm(request.POST)
 
         if form.is_valid():
-            log = form.save(commit=False)
-
-            log.user = request.user
-            log.vehicle = request.user.vehicle
-            log.return_time = timezone.now()
-
-            log.save()
+            VehicleLogService.create_log(
+                user=request.user,
+                mileage=form.cleaned_data['mileage']
+            )
 
             return redirect('profile')
