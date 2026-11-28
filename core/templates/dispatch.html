@@ -1,1 +1,13 @@
-test 123
+<h1>My shipments</h1>
+
+{% for shipment in data %}
+    <div>
+        <h3>{{ shipment.title }}</h3>
+        <p>Status: {{ shipment.status }}</p>
+        <p>Company: {{ shipment.company.name }}</p>
+        <p>From: {{ shipment.pickup_location }}</p>
+        <p>To: {{ shipment.delivery_location }}</p>
+        <p>Driver: {{ shipment.driver }}</p>
+        <p>Vehicle: {{ shipment.vehicle }}</p>
+    </div>
+{% endfor %}
