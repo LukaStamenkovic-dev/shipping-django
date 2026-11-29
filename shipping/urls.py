@@ -18,9 +18,10 @@ from django.contrib import admin
 from django.urls import path
 from core.views import ProfileView
 from core.views import DispatchView
+from core.admin import admin_site
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path('admin/', admin_site.urls),
     path('profile/', ProfileView.as_view(), name='profile'),
     path('dispatch/', DispatchView.as_view(), name='dispatch'),
 ]
