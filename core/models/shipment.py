@@ -47,14 +47,14 @@ class Shipment(models.Model):
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
         null=True,
-        related_name="created_shippments"
+        related_name="created_shipments"
     )
     driver = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
-        related_name="assigned_shippments"
+        related_name="assigned_shipments"
     )
 
     vehicle = models.ForeignKey(
